@@ -1,0 +1,37 @@
+size   , mode     , query      , avg_ms  , row_count, type , key         , explain_rows, extra
+  10000, none     , q1_equality,   55.439,      2531, ALL  ,             ,        10011, Using where
+  10000, none     , q2_range   ,   13.188,       268, ALL  ,             ,        10011, Using where
+  10000, none     , q3_two_cols,    7.708,         0, ALL  ,             ,        10011, Using where
+  10000, none     , q4_order_by,    8.267,         6, ALL  ,             ,        10011, Using where; Using filesort
+  10000, single   , q1_equality,   19.515,      2531, ref  , idx_status  ,         2531, 
+  10000, single   , q2_range   ,    3.813,       268, range, idx_created ,          268, Using index condition
+  10000, single   , q3_two_cols,    0.592,         0, ref  , idx_customer,            6, Using where
+  10000, single   , q4_order_by,    0.796,         6, ref  , idx_customer,            6, Using filesort
+  10000, composite, q1_equality,   18.399,      2531, ALL  ,             ,         9817, Using where
+  10000, composite, q2_range   ,   11.183,       268, ALL  ,             ,         9817, Using where
+  10000, composite, q3_two_cols,    0.419,         0, ref  , idx_comp    ,            1, 
+  10000, composite, q4_order_by,    0.79 ,         6, ref  , idx_comp    ,            6, Using filesort
+ 100000, none     , q1_equality,  158.29 ,     25191, ALL  ,             ,        97148, Using where
+ 100000, none     , q2_range   ,   93.294,      2737, ALL  ,             ,        97148, Using where
+ 100000, none     , q3_two_cols,   60.98 ,         1, ALL  ,             ,        97148, Using where
+ 100000, none     , q4_order_by,   56.496,         5, ALL  ,             ,        97148, Using where; Using filesort
+ 100000, single   , q1_equality,  160.78 ,     25191, ref  , idx_status  ,        46772, 
+ 100000, single   , q2_range   ,   24.893,      2737, range, idx_created ,         2737, Using index condition
+ 100000, single   , q3_two_cols,    0.491,         1, ref  , idx_customer,            5, Using where
+ 100000, single   , q4_order_by,    0.485,         5, ref  , idx_customer,            5, Using filesort
+ 100000, composite, q1_equality,  166.17 ,     25191, ALL  ,             ,       100068, Using where
+ 100000, composite, q2_range   ,   97.29 ,      2737, ALL  ,             ,       100068, Using where
+ 100000, composite, q3_two_cols,    0.557,         1, ref  , idx_comp    ,            1, 
+ 100000, composite, q4_order_by,    0.573,         5, ref  , idx_comp    ,            5, Using filesort
+1000000, none     , q1_equality, 1682.278,    249667, ALL  ,             ,       998473, Using where
+1000000, none     , q2_range   , 1024.941,     27288, ALL  ,             ,       998473, Using where
+1000000, none     , q3_two_cols,  727.709,         2, ALL  ,             ,       998473, Using where
+1000000, none     , q4_order_by,  638.598,         3, ALL  ,             ,       998473, Using where; Using filesort
+1000000, single   , q1_equality, 1945.889,    249667, ref  , idx_status  ,       493106, 
+1000000, single   , q2_range   ,  227.055,     27288, range, idx_created ,        53392, Using index condition
+1000000, single   , q3_two_cols,    0.685,         2, ref  , idx_customer,            3, Using where
+1000000, single   , q4_order_by,    0.8  ,         3, ref  , idx_customer,            3, Using filesort
+1000000, composite, q1_equality, 1813.011,    249667, ALL  ,             ,       997890, Using where
+1000000, composite, q2_range   ,  970.185,     27288, ALL  ,             ,       997890, Using where
+1000000, composite, q3_two_cols,    1.336,         2, ref  , idx_comp    ,            2, 
+1000000, composite, q4_order_by,    0.753,         3, ref  , idx_comp    ,            3, Using filesort
