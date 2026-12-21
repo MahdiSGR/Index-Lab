@@ -2,3 +2,9 @@
 orders_10000.csv
 orders_100000.csv
 orders_1000000.csv
+outputs/*
+!outputs/**/.gitkeep
+inputs/*
+!inputs/.gitkeep
+!inputs/schema_example.json
+__pycache__
