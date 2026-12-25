@@ -1,15 +1,22 @@
 import itertools, random
+import math
 from datetime import date, datetime
 from decimal import Decimal
 
 
 def lit(v):
     """تبدیل مقدار پایتون به literal امن SQL"""
+    if v is None:
+        return "NULL"
+    if isinstance(v, bool):
+        return "1" if v else "0"
     if isinstance(v, datetime):
         return "'" + v.strftime("%Y-%m-%d %H:%M:%S") + "'"
     if isinstance(v, date):
         return "'" + v.isoformat() + "'"
     if isinstance(v, (int, float, Decimal)):
+        if isinstance(v, float) and not math.isfinite(v):
+            return "NULL"
         return str(v)
     return "'" + str(v).replace("\\", "\\\\").replace("'", "''") + "'"
 

@@ -5,6 +5,10 @@ TEMPORAL = {"date", "datetime", "timestamp"}
 TEXT = {"char", "varchar", "text", "mediumtext", "longtext"}
 
 
+def _quote_identifier(name):
+    return "`" + name.replace("`", "``") + "`"
+
+
 def _category(data_type):
     if data_type in NUMERIC:
         return "numeric"
@@ -55,11 +59,30 @@ def read_schema(conn, db_name):
         )
 
     for name, t in schema.items():
-        cur.execute(f"SELECT COUNT(*) AS n FROM `{name}`")
+        cur.execute(f"SELECT COUNT(*) AS n FROM {_quote_identifier(name)}")
         t["rows"] = cur.fetchone()["n"]
 
     _guess_relations(schema)
     return schema
+
+
+def apply_declared_fks(schema, meta):
+    """
+    کلیدهای خارجی‌ای که کاربر در JSON تعریف کرده جای حدس‌ها می‌نشینند.
+    برای جدول‌هایی که ستون‌هایشان را کاربر تعریف کرده، حدس‌های x_id حذف می‌شوند.
+    (کلید خارجی چندستونی به چند جفت تک‌ستونی شکسته می‌شود؛ مولد کوئری فعلاً JOIN تک‌ستونی می‌سازد.)
+    """
+    for name, m in meta.items():
+        if name not in schema or not m.get("columns"):
+            continue
+        schema[name]["fks"] = []
+        for fk in m.get("foreign_keys", []):
+            if fk["ref_table"] not in schema:        # جدول مرجع خالی بوده و بارگذاری نشده
+                continue
+            for col, ref_col in zip(fk["columns"], fk["ref_columns"]):
+                schema[name]["fks"].append(
+                    {"col": col, "ref_table": fk["ref_table"], "ref_col": ref_col, "declared": True}
+                )
 
 
 def _guess_relations(schema):
@@ -76,7 +99,10 @@ def _guess_relations(schema):
             if not m or c["name"] in known or c["category"] != "numeric":
                 continue
             base = m.group(1)
-            for cand in (base, base + "s", base + "es"):
+            candidates = [base, base + "s", base + "es"]
+            if base.endswith("y") and len(base) > 1:
+                candidates.append(base[:-1] + "ies")
+            for cand in candidates:
                 if cand in pk_tables and cand != name:
                     t["fks"].append(
                         {"col": c["name"], "ref_table": cand, "ref_col": "id", "declared": False}
