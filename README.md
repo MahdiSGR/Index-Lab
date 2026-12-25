@@ -37,7 +37,7 @@ DB_NAME=perf_lab
 از ریشه‌ی پروژه:
 
 ```bash
-python -m streamlit run app/app.py
+python -m streamlit run app/ui.py
 ```
 
 مراحل کار در صفحه:
